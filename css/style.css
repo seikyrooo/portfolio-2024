@@ -21,13 +21,21 @@ section {
     background-color: gainsboro;
 }
 
-/* The two screenshots differ in shape; both cards show their top at one height. */
+/* The screenshots differ a little in shape: the taller one loses a strip at
+   the bottom, so both cards come out the same height. */
 #projects .card-img-top {
-    aspect-ratio: 2 / 1;
+    height: auto;
+    aspect-ratio: 720 / 339;
     object-fit: cover;
     object-position: top;
 }
 
 #footer {
     background-color: black;
+}
+
+.heart {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
 }
