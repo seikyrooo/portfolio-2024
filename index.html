@@ -107,10 +107,6 @@
       <!-- Contact Start -->
       <section id="contact">
           <div class="container">
-            <div class="alert alert-success alert-dismissible fade show d-none" role="alert">
-              <strong>Terimakasih!</strong> Pesan anda sudah kami terima.
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
               <div class="row text-center mb-3">
                   <div class="col" data-aos="fade-up" data-aos-offset="100" data-aos-duration="300">
                       <h2>Contact Me</h2>
@@ -121,21 +117,22 @@
                     <form name="submit-to-google-sheet">
                         <div class="mb-3">
                           <label for="name" class="form-label">Nama Lengkap</label>
-                          <input type="text" class="form-control" id="name" aria-describedby="name" name="nama">
+                          <input type="text" class="form-control" id="name" name="nama" required autocomplete="name">
                         </div>
                         <div class="mb-3">
                           <label for="email" class="form-label">Email</label>
-                          <input type="email" class="form-control" id="email" aria-describedby="Email" name="email">
+                          <input type="email" class="form-control" id="email" name="email" required autocomplete="email">
                         </div>
                         <div class="mb-3">
                             <label for="pesan" class="form-label">Pesan</label>
-                            <textarea class="form-control" id="pesan" rows="3" name="pesan"></textarea>
+                            <textarea class="form-control" id="pesan" rows="3" name="pesan" required></textarea>
                           </div>
                         <button type="submit" class="btn btn-dark btn-kirim">Kirim</button>
                         <button class="btn btn-dark btn-loading d-none" type="button" disabled>
                           <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                           <span>Loading...</span>
                         </button>
+                        <p class="form-status mt-3 mb-0" role="status"></p>
                       </form>
                   </div>
               </div>
@@ -161,22 +158,36 @@
     <script>
       const scriptURL = "https://script.google.com/macros/s/AKfycbxorFhfOHyRiQI8YJoy50E5TLepSxbWtrcw7qyHFclOdypL0zXZy0GH2uxoUONyX1bv-w/exec";
       const form = document.forms["submit-to-google-sheet"];
-      const btnKirim = document.querySelector(".btn-kirim");
-      const btnLoading = document.querySelector(".btn-loading");
-      const myAlert = document.querySelector(".alert");
+      const btnKirim = form.querySelector(".btn-kirim");
+      const btnLoading = form.querySelector(".btn-loading");
+      const status = form.querySelector(".form-status");
 
-      form.addEventListener("submit", (e) => {
+      // "Kirim" and "Loading..." swap places while the message is on its way.
+      const setLoading = (loading) => {
+        btnLoading.classList.toggle("d-none", !loading);
+        btnKirim.classList.toggle("d-none", loading);
+      };
+
+      const say = (text, ok) => {
+        status.textContent = text;
+        status.className = `form-status mt-3 mb-0 ${ok ? "text-success" : "text-danger"}`;
+      };
+
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        btnLoading.classList.toggle("d-none");
-        btnKirim.classList.toggle("d-none");
-        fetch(scriptURL, { method: "POST", body: new FormData(form) })
-          .then((response) => {
-            btnLoading.classList.toggle("d-none");
-            btnKirim.classList.toggle("d-none");
-            myAlert.classList.toggle("d-none");
-            form.reset();
-          })
-          .catch((error) => console.error("Error!", error.message));
+        setLoading(true);
+        say("", true);
+        try {
+          const response = await fetch(scriptURL, { method: "POST", body: new FormData(form) });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          form.reset();
+          say("Terima kasih! Pesan anda sudah kami terima.", true);
+        } catch (error) {
+          console.error("Pesan gagal terkirim:", error);
+          say("Pesan gagal terkirim. Coba lagi beberapa saat lagi.", false);
+        } finally {
+          setLoading(false);
+        }
       });
     </script>
 
