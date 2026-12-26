@@ -1,34 +1,26 @@
-.navbar {
-    font-family: 'Rubik', sans-serif;
-}
-
-.jumbotron {
-    padding-top: 6rem;
-    background-color: gainsboro;
-    padding-bottom: 3rem;
-    font-family: 'Rubik', sans-serif;   
-}
-
-#about {
-    padding-bottom: 6rem;
-    font-family: 'Rubik', sans-serif;
-}
-
-#projects {
-    background-color: gainsboro;
-    padding-bottom: 6rem;
-    font-family: 'Rubik', sans-serif;
-}
-
-#contact {
-    font-family: 'Rubik', sans-serif;
-}
-
-#footer {
-    background-color: black;
-    font-family: 'Rubik', sans-serif;
+body {
+    font-family: 'Rubik', system-ui, sans-serif;
 }
 
 section {
     padding-top: 5rem;
+}
+
+.jumbotron {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+    background-color: gainsboro;
+}
+
+#about {
+    padding-bottom: 6rem;
+}
+
+#projects {
+    padding-bottom: 6rem;
+    background-color: gainsboro;
+}
+
+#footer {
+    background-color: black;
 }
